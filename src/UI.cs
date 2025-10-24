@@ -77,20 +77,42 @@ namespace DebugMenu {
             bool allowHitR = Cache.GetField<IceAxe, bool>(
                 iceAxes, "allowHitR"
             );
+            bool addedForceL = Cache.GetField<IceAxe, bool>(
+                iceAxes, "addedForceL"
+            );
+            bool addedForceR = Cache.GetField<IceAxe, bool>(
+                iceAxes, "addedForceR"
+            );
             float detectTimeL = Cache.GetField<IceAxe, float>(
                 iceAxes, "detectTimeL"
             );
             float detectTimeR = Cache.GetField<IceAxe, float>(
                 iceAxes, "detectTimeR"
             );
+            bool strikedL = Cache.GetField<IceAxe, bool>(
+                iceAxes, "strikedL"
+            );
+            bool strikedR = Cache.GetField<IceAxe, bool>(
+                iceAxes, "strikedR"
+            );
 
             GUILayout.Label("===== IceAxes =====");
+            GUILayout.Label($"addedForceL: {addedForceL}");
+            GUILayout.Label($"addedForceR: {addedForceR}");
             GUILayout.Label($"allowHitL: {allowHitL}");
             GUILayout.Label($"allowHitR: {allowHitR}");
             GUILayout.Label($"detectTimeL: {detectTimeL}");
             GUILayout.Label($"detectTimeR: {detectTimeR}");
+            GUILayout.Label($"forceCooldownL: {iceAxes.forceCooldownL}");
+            GUILayout.Label($"forceCooldownR: {iceAxes.forceCooldownR}");
+            GUILayout.Label($"LTrigger: {iceAxes.LTrigger}");
+            GUILayout.Label($"RTrigger: {iceAxes.RTrigger}");
+            GUILayout.Label($"strikedL: {strikedL}");
+            GUILayout.Label($"strikedR: {strikedR}");
             GUILayout.Label($"successfulLeft: {iceAxes.successfulLeft}");
             GUILayout.Label($"successfulRight: {iceAxes.successfulRight}");
+            GUILayout.Label($"timesWeStrikedL: {iceAxes.timesWeStrikedL}");
+            GUILayout.Label($"timesWeStrikedR: {iceAxes.timesWeStrikedR}");
             GUILayout.Label($"usingIceAxeL: {iceAxes.usingIceAxeL}");
             GUILayout.Label($"usingIceAxeR: {iceAxes.usingIceAxeR}");
         }
@@ -120,6 +142,8 @@ namespace DebugMenu {
             GUILayout.Label($"currentlyJumping: {currentlyJumping}");
             GUILayout.Label($"cameraHolderForward: {cameraHolderForward}");
             GUILayout.Label($"-cameraHolderForward: {-cameraHolderForward}");
+            GUILayout.Label($"grounded: {playerMove.IsGrounded()}");
+            GUILayout.Label($"hasBeenGroundedRecently: {playerMove.hasBeenGroundedRecently}");
             GUILayout.Label("== Velocity ==");
             GUILayout.Label($"magnitude: {velocity.magnitude:F2}");
             GUILayout.Label($"x: {velocity.x:F2}");
